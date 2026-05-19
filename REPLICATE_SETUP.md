@@ -6,9 +6,9 @@ Complete guide to setting up and using **Replicate** for text-to-image generatio
 
 ## What is Replicate?
 
-**Replicate** is a commercial developer platform that makes it easy to run AI models via API.
+**Replicate** is a **SaaS** (Software-as-a-Service) platform that makes it easy to run AI models via API.
 
-- **Company**: Replicate, Inc. (smaller, developer-focused company)
+- **Company**: Replicate, Inc. (small SaaS, developer-focused)
 - **Free Tier**: ✅ $5-10 in free credits (October 2023)
 - **Pricing**: Pay-per-use after free credits
 - **Models**: Stable Diffusion, SDXL, and many more
@@ -16,9 +16,9 @@ Complete guide to setting up and using **Replicate** for text-to-image generatio
 
 ### Why Replicate?
 
-✅ **Free tier** - Start with free credits  
-✅ **Simple** - Just get API token and start  
-✅ **Not a giant** - Developer-friendly alternative to AWS/Azure  
+✅ **SaaS with free tier** - Start with free credits  
+✅ **Simple SaaS** - Just get API token and start  
+✅ **Small SaaS** - Developer-friendly alternative to giant enterprise SaaS (AWS/Azure)  
 ✅ **Multiple models** - SDXL, SD 1.5, and more  
 ✅ **No GPU needed** - Runs in cloud  
 ✅ **Pay only for what you use** - No monthly fees  
@@ -515,7 +515,7 @@ echo "*.env" >> .gitignore
 | **Free Tier** | ✅ $5-10 credits | ❌ No | ❌ No | ✅ Free |
 | **Setup** | ⭐⭐⭐⭐⭐ Easy | ⭐⭐⭐ Moderate | ⭐⭐ Complex | ⭐⭐ Moderate |
 | **GPU Required** | ❌ No | ❌ No | ❌ No | ✅ Yes |
-| **Company Size** | Small | Giant | Giant | N/A |
+| **SaaS Type** | Small SaaS | Giant SaaS | Giant SaaS | Not SaaS |
 | **Developer Focus** | ✅ High | Medium | Medium | High |
 | **Multiple Models** | ✅ Many | Few | Few | Many |
 | **Cost/Image** | ~$0.02 | ~$0.018 | ~$0.02 | Free |

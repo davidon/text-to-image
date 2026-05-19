@@ -1,25 +1,27 @@
 # 🟢 Text-to-Image using Replicate (Free Tier Available!)
 
 > **Branch**: `replicate-2023`  
-> **Focus**: Developer-friendly commercial service with **free tier**  
+> **Focus**: Small SaaS with **free tier** (vs giant enterprise SaaS)  
 > **Hardware**: No GPU or high-end hardware needed!
 
-Generate professional images using **Replicate** - a commercial service with free tier that's NOT a giant SaaS like Azure/AWS.
+Generate professional images using **Replicate** - a **small SaaS** with free tier (unlike giant enterprise SaaS like Azure/AWS).
 
 ## 🎯 What is Replicate?
 
-**Replicate** is a developer-friendly platform that lets you run AI models via simple API.
+**Replicate** is a **SaaS** (Software-as-a-Service) platform for running AI models via API.
 
-✅ **Free Tier** - $5-10 in free credits to start!  
+✅ **SaaS with Free Tier** - $5-10 in free credits to start!  
 ✅ **Simple Setup** - Just API token, no complex provisioning  
-✅ **Not a Giant** - Small company, developer-focused  
+✅ **Small SaaS** - Developer-focused (not giant enterprise like AWS/Azure)  
 ✅ **Multiple Models** - SDXL, SD 1.5, and many more  
 ✅ **No GPU Needed** - Runs in cloud  
 ✅ **Pay-per-use** - No monthly fees, only pay for what you generate  
 
-## 🆚 Why Replicate Over Azure/AWS?
+## 🆚 Small SaaS vs Giant SaaS
 
-| Aspect | Replicate (This!) | Azure/AWS |
+**All three are SaaS** - the difference is size and free tier!
+
+| Aspect | Replicate (Small SaaS) | Azure/AWS (Giant SaaS) |
 |--------|------------------|-----------|
 | **Free Tier** | ✅ $5-10 credits (~200-500 images!) | ❌ None |
 | **Setup** | ⭐⭐⭐⭐⭐ Just API token | ⭐⭐ Complex provisioning |
@@ -222,9 +224,9 @@ python generate_replicate.py "prompt" --model sd15
 | **Documentation** | Excellent | Good | Complex | Varies |
 
 **Choose Replicate if**:
-- ✅ You want free credits to start
+- ✅ You want a **SaaS with free tier**
 - ✅ You prefer simple setup
-- ✅ You don't want "giant tech" lock-in
+- ✅ You want smaller SaaS vs giant enterprise
 - ✅ You want to try different models easily
 - ✅ You're a developer/hobbyist
 

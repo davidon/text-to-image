@@ -366,6 +366,6 @@ except Exception as e:
 
 ---
 
-**Branch**: `saas-apis-2023`  
+**Branch**: `saas-azure-2023`  
 **Status**: Production-ready (October 2023)  
 **Model**: DALL-E 2 via Azure OpenAI Service

@@ -1,6 +1,6 @@
 # 🔷 Text-to-Image Generation using SaaS APIs (No GPU Required)
 
-> **Branch**: `saas-apis-2023`  
+> **Branch**: `saas-azure-2023`  
 > **Focus**: Cloud-based generation using Azure OpenAI Service (DALL-E 2)  
 > **Hardware**: No GPU or high-end hardware needed!
 
@@ -239,7 +239,7 @@ This repository has multiple branches for different approaches:
 
 ```bash
 # SaaS API (this branch) - No GPU needed
-git checkout saas-apis-2023
+git checkout saas-azure-2023
 
 # Legacy 2023 - Local GPU with stable tech
 git checkout legacy-2023

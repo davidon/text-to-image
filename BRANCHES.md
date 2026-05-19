@@ -6,7 +6,7 @@ This repository has **3 branches** for different use cases. Choose the right one
 
 | Branch | Hardware | Setup | Cost | Best For |
 |--------|----------|-------|------|----------|
-| **saas-apis-2023** ⭐ | None | 10 min | $0.02/img | No GPU, enterprise |
+| **saas-azure-2023** ⭐ | None | 10 min | $0.02/img | No GPU, enterprise |
 | **legacy-2023** | 4GB GPU | 1 hour | Free* | Learning, stable |
 | **master** | 6GB GPU | 1 hour | Free* | Latest features |
 
@@ -14,7 +14,7 @@ This repository has **3 branches** for different use cases. Choose the right one
 
 ---
 
-## Branch 1: `saas-apis-2023` ⭐ (RECOMMENDED for Most Users)
+## Branch 1: `saas-azure-2023` ⭐ (RECOMMENDED for Most Users)
 
 **💻 Hardware Required**: NONE!
 
@@ -52,7 +52,7 @@ Cloud-based image generation using **Azure OpenAI Service (DALL-E 2)**. No GPU, 
 
 ### Quick Start
 ```bash
-git checkout saas-apis-2023
+git checkout saas-azure-2023
 pip install -r requirements.txt  # Only 50MB!
 export AZURE_OPENAI_KEY="your-key"
 export AZURE_OPENAI_ENDPOINT="https://your-resource.openai.azure.com/"
@@ -167,7 +167,7 @@ python generate_local.py "a beautiful sunset"
 ```
 Do you have an NVIDIA GPU?
 │
-├─ NO → Use saas-apis-2023 (Azure)
+├─ NO → Use saas-azure-2023 (Azure)
 │        ✓ Works on any computer
 │        ✓ 10 min setup
 │        ✓ ~$0.02 per image
@@ -198,7 +198,7 @@ Do you have an NVIDIA GPU?
 git branch -a
 
 # Switch to SaaS (no GPU)
-git checkout saas-apis-2023
+git checkout saas-azure-2023
 
 # Switch to stable local
 git checkout legacy-2023
@@ -207,7 +207,7 @@ git checkout legacy-2023
 git checkout master
 
 # See what changed
-git diff legacy-2023 saas-apis-2023
+git diff legacy-2023 saas-azure-2023
 ```
 
 ---
@@ -218,7 +218,7 @@ git diff legacy-2023 saas-apis-2023
 
 | Branch | Install Size | Model Size | Total |
 |--------|-------------|------------|-------|
-| saas-apis-2023 | 50MB | 0MB | **50MB** |
+| saas-azure-2023 | 50MB | 0MB | **50MB** |
 | legacy-2023 | 1GB | 4GB | **5GB** |
 | master | 1.2GB | 5GB | **6.2GB** |
 
@@ -226,7 +226,7 @@ git diff legacy-2023 saas-apis-2023
 
 | Branch | Time (512px) | Hardware |
 |--------|-------------|----------|
-| saas-apis-2023 | 15-30 sec | Cloud |
+| saas-azure-2023 | 15-30 sec | Cloud |
 | legacy-2023 | 5-8 sec | RTX 3060 |
 | master | 5-10 sec | RTX 3060 |
 
@@ -234,7 +234,7 @@ git diff legacy-2023 saas-apis-2023
 
 | Branch | Hardware | Cloud | Total |
 |--------|----------|-------|-------|
-| saas-apis-2023 | $0 | $1.80 | **$1.80/mo** |
+| saas-azure-2023 | $0 | $1.80 | **$1.80/mo** |
 | legacy-2023 | $200 once | $0 | **Free** |
 | master | $300 once | $0 | **Free** |
 
@@ -245,19 +245,19 @@ git diff legacy-2023 saas-apis-2023
 ## 🏆 Recommendations
 
 ### For Individuals
-→ **saas-apis-2023** if no GPU  
+→ **saas-azure-2023** if no GPU  
 → **legacy-2023** if you have GPU
 
 ### For Businesses
-→ **saas-apis-2023** for SLA + compliance  
+→ **saas-azure-2023** for SLA + compliance  
 → **legacy-2023** for high volume (>10k images)
 
 ### For Learning
 → **legacy-2023** for hands-on ML experience  
-→ **saas-apis-2023** for quick prototyping
+→ **saas-azure-2023** for quick prototyping
 
 ### For Production
-→ **saas-apis-2023** for small scale  
+→ **saas-azure-2023** for small scale  
 → **legacy-2023** for large scale  
 → Both (hybrid) for redundancy
 
@@ -265,7 +265,7 @@ git diff legacy-2023 saas-apis-2023
 
 ## 📚 Documentation by Branch
 
-### saas-apis-2023
+### saas-azure-2023
 - [README_SAAS.md](README_SAAS.md) - Overview
 - [AZURE_SETUP.md](AZURE_SETUP.md) - Setup guide
 - [generate_azure.py](generate_azure.py) - Main script
@@ -290,18 +290,18 @@ git diff legacy-2023 saas-apis-2023
    - Yes → Check GPU VRAM (`nvidia-smi`)
      - 4GB+ → Try `legacy-2023`
      - 6GB+ → Try `master`
-   - No → Use `saas-apis-2023`
+   - No → Use `saas-azure-2023`
 
 2. **How many images do you need?**
-   - < 100/month → `saas-apis-2023` ($2/mo)
+   - < 100/month → `saas-azure-2023` ($2/mo)
    - 100-1000/month → Either works
    - > 1000/month → Local (free)
 
 3. **What's your priority?**
-   - Speed of setup → `saas-apis-2023`
+   - Speed of setup → `saas-azure-2023`
    - Speed of generation → Local branches
    - Cost → Local (after hardware)
-   - Simplicity → `saas-apis-2023`
+   - Simplicity → `saas-azure-2023`
    - Control → Local branches
 
 ---
@@ -312,7 +312,7 @@ Use **both**:
 
 ```bash
 # Quick experiments (no GPU needed)
-git checkout saas-apis-2023
+git checkout saas-azure-2023
 python generate_azure.py "test idea"
 
 # Production generation (unlimited)

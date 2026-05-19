@@ -12,12 +12,12 @@ echo ""
 
 # Check if we're on the right branch
 current_branch=$(git branch --show-current 2>/dev/null || echo "unknown")
-if [ "$current_branch" != "saas-apis-2023" ]; then
-    echo "⚠️  Not on saas-apis-2023 branch"
+if [ "$current_branch" != "saas-azure-2023" ]; then
+    echo "⚠️  Not on saas-azure-2023 branch"
     echo ""
-    read -p "Switch to saas-apis-2023 branch? (y/n): " switch_branch
+    read -p "Switch to saas-azure-2023 branch? (y/n): " switch_branch
     if [ "$switch_branch" == "y" ]; then
-        git checkout saas-apis-2023
+        git checkout saas-azure-2023
         echo ""
     fi
 fi

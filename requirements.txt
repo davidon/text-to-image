@@ -5,14 +5,17 @@
 pillow==10.0.1
 requests==2.31.0
 
-# Azure OpenAI Service (Primary SaaS Provider)
+# AWS Bedrock (Primary SaaS Provider for this branch)
+boto3==1.28.57  # AWS SDK for Python
+botocore==1.31.57  # AWS core functionality
+
+# Azure OpenAI Service (Alternative)
 openai==0.28.1  # For Azure OpenAI Service compatibility
 azure-identity==1.14.0  # For Azure authentication
 azure-keyvault-secrets==4.7.0  # For secure key management (optional)
 
 # Alternative SaaS APIs
 replicate==0.15.4  # Replicate API client (Stable Diffusion)
-# boto3==1.28.57  # For AWS Bedrock (if needed)
 
 # Utilities
 python-dotenv==1.0.0  # For .env file support

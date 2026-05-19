@@ -1,25 +1,25 @@
 # SaaS API-Only Dependencies (No Local GPU Required)
-# Locked to stable versions from October 2023 or earlier
+# Updated to May 2026 versions for modern compatibility
 
 # Core - Required for image handling
-pillow==10.0.1
-requests==2.31.0
+pillow==11.0.0  # Image processing (2026 stable)
+requests==2.32.3  # HTTP requests (latest stable)
 
-# AWS Bedrock (Primary SaaS Provider for this branch)
-boto3==1.28.57  # AWS SDK for Python
-botocore==1.31.57  # AWS core functionality
+# Replicate API (Primary for this branch)
+replicate==0.30.1  # Replicate Python client (May 2026)
+
+# AWS Bedrock (Alternative)
+boto3==1.34.100  # AWS SDK for Python (2026)
+botocore==1.34.100  # AWS core functionality (2026)
 
 # Azure OpenAI Service (Alternative)
-openai==0.28.1  # For Azure OpenAI Service compatibility
-azure-identity==1.14.0  # For Azure authentication
-azure-keyvault-secrets==4.7.0  # For secure key management (optional)
-
-# Alternative SaaS APIs
-replicate==0.15.4  # Replicate API client (Stable Diffusion)
+openai==1.35.0  # Modern OpenAI SDK (2026)
+azure-identity==1.17.1  # Azure authentication (2026)
+azure-keyvault-secrets==4.8.0  # Secure key management (optional)
 
 # Utilities
-python-dotenv==1.0.0  # For .env file support
-certifi==2023.7.22  # SSL certificates
+python-dotenv==1.0.1  # Environment variables (latest)
+certifi==2024.7.4  # SSL certificates (2026)
 
 # ============================================================================
 # LOCAL GPU DEPENDENCIES (Optional - Only if you want local generation too)

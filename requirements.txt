@@ -1,22 +1,34 @@
-# Core dependencies for text-to-image generation
+# SaaS API-Only Dependencies (No Local GPU Required)
 # Locked to stable versions from October 2023 or earlier
-diffusers==0.21.4
-transformers==4.34.1
-accelerate==0.23.0
-torch==2.0.1
-torchvision==0.15.2
+
+# Core - Required for image handling
 pillow==10.0.1
-gradio==3.50.2
+requests==2.31.0
 
-# Optional but recommended
-xformers==0.0.22  # For memory-efficient attention
-safetensors==0.3.3
+# Azure OpenAI Service (Primary SaaS Provider)
+openai==0.28.1  # For Azure OpenAI Service compatibility
+azure-identity==1.14.0  # For Azure authentication
+azure-keyvault-secrets==4.7.0  # For secure key management (optional)
 
-# Alternative API options
-replicate==0.15.4  # Replicate API client
-openai==0.28.1  # DALL-E 2 API (limited free tier)
-requests==2.31.0  # For REST API calls
+# Alternative SaaS APIs
+replicate==0.15.4  # Replicate API client (Stable Diffusion)
+# boto3==1.28.57  # For AWS Bedrock (if needed)
 
-# Additional utilities
-numpy==1.24.4
-scipy==1.11.3
+# Utilities
+python-dotenv==1.0.0  # For .env file support
+certifi==2023.7.22  # SSL certificates
+
+# ============================================================================
+# LOCAL GPU DEPENDENCIES (Optional - Only if you want local generation too)
+# Uncomment below if you also want local Stable Diffusion capability
+# ============================================================================
+# diffusers==0.21.4
+# transformers==4.34.1
+# accelerate==0.23.0
+# torch==2.0.1
+# torchvision==0.15.2
+# gradio==3.50.2
+# xformers==0.0.22
+# safetensors==0.3.3
+# numpy==1.24.4
+# scipy==1.11.3

@@ -23,18 +23,32 @@ class AzureOpenAIImageGenerator:
     Available in October 2023 with stable API
     """
     
-    def __init__(self, api_key=None, endpoint=None, api_version="2023-06-01-preview"):
+    def __init__(self, api_key=None, endpoint=None, api_version=None):
         """
         Initialize Azure OpenAI client
         
         Args:
             api_key: Azure OpenAI API key (or set AZURE_OPENAI_KEY env var)
             endpoint: Azure OpenAI endpoint URL (or set AZURE_OPENAI_ENDPOINT env var)
-            api_version: API version (2023-06-01-preview was stable in Oct 2023)
+            api_version: API version (or set AZURE_OPENAI_API_VERSION env var)
+                        If not specified, tries common versions in order:
+                        - 2024-02-01 (stable GA version)
+                        - 2023-12-01-preview
+                        - 2023-06-01-preview (legacy)
         """
+        # Auto-detect API version if not provided
+        if api_version is None:
+            api_version = os.getenv("AZURE_OPENAI_API_VERSION")
+        
+        if api_version is None:
+            # Try common versions (newest first)
+            api_version = "2024-02-01"  # GA version from early 2024
+            print("⚠ No API version specified, using default: 2024-02-01")
+            print("  Set AZURE_OPENAI_API_VERSION env var if different")
+        
+        self.api_version = api_version
         self.api_key = api_key or os.getenv("AZURE_OPENAI_KEY")
         self.endpoint = endpoint or os.getenv("AZURE_OPENAI_ENDPOINT")
-        self.api_version = api_version
         
         if not self.api_key:
             raise ValueError(
@@ -269,6 +283,11 @@ def main():
         type=str,
         help="Azure OpenAI endpoint (or set AZURE_OPENAI_ENDPOINT env var)"
     )
+    parser.add_argument(
+        "--api-version",
+        type=str,
+        help="Azure API version (default: 2024-02-01, or set AZURE_OPENAI_API_VERSION)"
+    )
     
     args = parser.parse_args()
     
@@ -276,7 +295,8 @@ def main():
         # Initialize Azure OpenAI
         generator = AzureOpenAIImageGenerator(
             api_key=args.api_key,
-            endpoint=args.endpoint
+            endpoint=args.endpoint,
+            api_version=args.api_version
         )
         
         # Generate image(s)

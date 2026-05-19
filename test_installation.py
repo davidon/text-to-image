@@ -57,14 +57,15 @@ def check_gpu():
 
 
 def generate_test_image():
-    """Generate a simple test image"""
+    """Generate a simple test image (2023 stable version)"""
     print("\n🎨 Generating test image...")
     print("   This will take a few minutes on first run (downloading model)")
+    print("   Using Stable Diffusion v1.5 (October 2023 stable version)")
     
     try:
         from generate_local import setup_pipeline, generate_image
         
-        # Use smaller, faster model for testing
+        # Use stable v1.5 model
         pipe = setup_pipeline("runwayml/stable-diffusion-v1-5")
         
         # Simple test prompt

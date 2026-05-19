@@ -14,7 +14,7 @@ from io import BytesIO
 
 class ReplicateGenerator:
     """
-    Replicate API - Free tier available
+    Replicate API - Free tier available (2023 stable version)
     https://replicate.com/stability-ai/stable-diffusion
     """
     def __init__(self, api_token=None):
@@ -25,19 +25,22 @@ class ReplicateGenerator:
         try:
             import replicate
             self.replicate = replicate
+            # Use older API style from 2023
+            self.replicate_client = replicate.Client(api_token=self.api_token)
         except ImportError:
-            raise ImportError("Install replicate: pip install replicate")
+            raise ImportError("Install replicate: pip install replicate==0.15.4")
     
     def generate(self, prompt, **kwargs):
-        """Generate image using Replicate API"""
-        model = "stability-ai/sdxl:39ed52f2a78e934b3ba6e2a89f5b1c712de7dfea535525255b1aa35c5565e08b"
+        """Generate image using Replicate API (Stable Diffusion v1.5)"""
+        # Use SD 1.5 model - most stable in 2023
+        model = "stability-ai/stable-diffusion:db21e45d3f7023abc2a46ee38a23973f6dce16bb082a930b0c49861f96d1e5bf"
         
-        output = self.replicate.run(
+        output = self.replicate_client.run(
             model,
             input={
                 "prompt": prompt,
                 "negative_prompt": kwargs.get("negative_prompt", ""),
-                "num_inference_steps": kwargs.get("num_inference_steps", 30),
+                "num_inference_steps": kwargs.get("num_inference_steps", 50),
                 "guidance_scale": kwargs.get("guidance_scale", 7.5),
                 "width": kwargs.get("width", 512),
                 "height": kwargs.get("height", 512),
@@ -52,7 +55,7 @@ class ReplicateGenerator:
 
 class HuggingFaceGenerator:
     """
-    Hugging Face Inference API - Free tier available
+    Hugging Face Inference API - Free tier available (2023 stable)
     https://huggingface.co/docs/api-inference/
     """
     def __init__(self, api_token=None):
@@ -60,7 +63,8 @@ class HuggingFaceGenerator:
         if not self.api_token:
             raise ValueError("HF_API_TOKEN environment variable not set")
         
-        self.api_url = "https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-2-1"
+        # Use SD 1.5 - most stable model in 2023
+        self.api_url = "https://api-inference.huggingface.co/models/runwayml/stable-diffusion-v1-5"
         self.headers = {"Authorization": f"Bearer {self.api_token}"}
     
     def generate(self, prompt, **kwargs):
@@ -84,7 +88,7 @@ class HuggingFaceGenerator:
 
 class StabilityAIGenerator:
     """
-    Stability AI API - Free credits available on signup
+    Stability AI API - Free credits available on signup (2023 version)
     https://platform.stability.ai/
     """
     def __init__(self, api_token=None):
@@ -92,7 +96,8 @@ class StabilityAIGenerator:
         if not self.api_token:
             raise ValueError("STABILITY_API_KEY environment variable not set")
         
-        self.api_url = "https://api.stability.ai/v1/generation/stable-diffusion-xl-1024-v1-0/text-to-image"
+        # Use SD 1.5 endpoint - stable in 2023
+        self.api_url = "https://api.stability.ai/v1/generation/stable-diffusion-v1-5/text-to-image"
     
     def generate(self, prompt, **kwargs):
         """Generate image using Stability AI API"""

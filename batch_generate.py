@@ -31,11 +31,11 @@ def load_prompts(prompt_file):
 def batch_generate(
     prompts,
     output_dir="outputs",
-    model_id="stabilityai/stable-diffusion-2-1",
+    model_id="runwayml/stable-diffusion-v1-5",
     **kwargs
 ):
     """
-    Generate images for a batch of prompts
+    Generate images for a batch of prompts (2023 stable version)
     """
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -121,7 +121,7 @@ def main():
     parser.add_argument("--output", "-o", type=str, default="outputs", 
                        help="Output directory")
     parser.add_argument("--model", "-m", type=str, 
-                       default="stabilityai/stable-diffusion-2-1")
+                       default="runwayml/stable-diffusion-v1-5")
     parser.add_argument("--steps", type=int, default=30)
     parser.add_argument("--guidance", type=float, default=7.5)
     parser.add_argument("--width", type=int, default=512)

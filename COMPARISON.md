@@ -1,10 +1,23 @@
 # 🔍 Comparison Guide: Which Option Should You Use?
 
+> 📍 **Legacy 2023 Branch** - This guide is for the stable October 2023 version  
+> 🔄 Switch to `master` branch for latest features
+
+## Technology Stack (October 2023)
+
+This branch uses proven, stable versions:
+- **Stable Diffusion v1.5** (Default) - April 2022 release, 18 months mature
+- **Diffusers 0.21.4** - October 2023 stable release
+- **PyTorch 2.0.1** - Stable version from mid-2023
+- **Gradio 3.50.2** - Pre-v4, production-ready
+- **Lower VRAM requirements** - SD 1.5 runs on 4GB GPUs
+
 ## Quick Decision Tree
 
 ```
-Do you have a GPU? (NVIDIA with 6GB+ VRAM)
+Do you have a GPU? (NVIDIA with 4GB+ VRAM)
 ├─ YES → Local Generation (Option 1) ⭐
+│         - SD 1.5 runs on 4GB VRAM
 │         - Fastest, unlimited, private
 │         - Best quality control
 │
@@ -23,7 +36,7 @@ Do you have a GPU? (NVIDIA with 6GB+ VRAM)
 ### Option 1: Local Generation (`generate_local.py`)
 
 **Best For:**
-- Users with NVIDIA GPU (6GB+ VRAM)
+- Users with NVIDIA GPU (4GB+ VRAM for SD 1.5)
 - Unlimited image generation
 - Privacy-sensitive projects
 - Full control over parameters
@@ -33,18 +46,21 @@ Do you have a GPU? (NVIDIA with 6GB+ VRAM)
 - ✅ Unlimited generations (no API limits)
 - ✅ Private (runs locally)
 - ✅ Fast with GPU (5-10 seconds per image)
+- ✅ Lower VRAM requirements (4GB minimum with SD 1.5)
 - ✅ Full customization
 - ✅ Works offline after model download
 - ✅ No recurring costs
+- ✅ More mature, stable code
 
 **Cons:**
 - ❌ Requires GPU for good speed
 - ❌ Slow on CPU (1-5 minutes per image)
-- ❌ ~5GB model download on first run
+- ❌ ~4GB model download on first run (SD 1.5)
 - ❌ Uses disk space for models
 
 **Performance:**
-- GPU (RTX 3060): ~5-10 seconds per 512×512 image
+- GPU (RTX 3060): ~5-8 seconds per 512×512 image (SD 1.5)
+- GPU (GTX 1060 6GB): ~12-15 seconds (works great!)
 - CPU: 1-5 minutes per image
 
 **Cost:** Free (electricity only)

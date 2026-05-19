@@ -1,16 +1,22 @@
 # Core dependencies for text-to-image generation
-diffusers>=0.27.0
-transformers>=4.38.0
-accelerate>=0.27.0
-torch>=2.0.0
-pillow>=10.0.0
-gradio>=4.0.0
+# Locked to stable versions from October 2023 or earlier
+diffusers==0.21.4
+transformers==4.34.1
+accelerate==0.23.0
+torch==2.0.1
+torchvision==0.15.2
+pillow==10.0.1
+gradio==3.50.2
 
 # Optional but recommended
-xformers>=0.0.23  # For memory-efficient attention
-safetensors>=0.4.0
+xformers==0.0.22  # For memory-efficient attention
+safetensors==0.3.3
 
 # Alternative API options
-replicate  # Replicate API client
-openai  # DALL-E API (limited free tier)
-requests  # For REST API calls
+replicate==0.15.4  # Replicate API client
+openai==0.28.1  # DALL-E 2 API (limited free tier)
+requests==2.31.0  # For REST API calls
+
+# Additional utilities
+numpy==1.24.4
+scipy==1.11.3

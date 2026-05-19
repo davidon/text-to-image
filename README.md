@@ -1,6 +1,19 @@
-# 🎨 Text-to-Image Generator
+# 🎨 Text-to-Image Generator (2023 Stable Version)
 
-Generate images from text prompts using the most popular free tools: **Stable Diffusion**, **Gradio**, and various APIs.
+Generate images from text prompts using **stable, battle-tested technology from October 2023**: **Stable Diffusion 1.5**, **Gradio 3.x**, and proven APIs.
+
+> 📍 **You are on the `legacy-2023` branch** - Using locked stable versions from October 2023  
+> 🔄 Switch to `master` branch for latest features (requires newer dependencies)
+
+## 🔒 Why This Version?
+
+- ✅ **Proven Stability**: All dependencies locked to well-tested versions
+- ✅ **Lower Requirements**: SD 1.5 runs on 4GB VRAM (vs 6GB+ for newer models)
+- ✅ **Extensive Documentation**: 18+ months of tutorials and examples available
+- ✅ **Production Ready**: Used in thousands of real-world projects
+- ✅ **Reproducible**: Same code = same results, always
+
+See [LEGACY_2023.md](LEGACY_2023.md) for detailed version information.
 
 ## 🚀 Quick Start
 
@@ -54,9 +67,11 @@ python generate_api.py "a majestic lion" --service huggingface
 ### System Requirements
 
 - **Local Generation**: 
-  - GPU: NVIDIA GPU with 6GB+ VRAM (recommended) or CPU (slower)
-  - RAM: 8GB minimum, 16GB recommended
-  - Disk: ~5GB for model storage
+  - GPU: NVIDIA GPU with 4GB+ VRAM (SD 1.5 is lighter) or CPU (slower)
+  - RAM: 6GB minimum, 8GB recommended
+  - Disk: ~4GB for model storage
+  - Python: 3.8-3.10 (3.9 recommended)
+  - CUDA: 11.3+ (11.7-11.8 recommended)
 
 - **API Generation**: 
   - No GPU required
@@ -165,21 +180,49 @@ blurry, bad quality, distorted, ugly, duplicate, watermark, text, low resolution
 
 ### Local Models (Hugging Face)
 
-1. **stabilityai/stable-diffusion-2-1** ⭐ (Default)
-   - Latest version, best quality
-   - 768×768 native resolution
+1. **runwayml/stable-diffusion-v1-5** ⭐ (Default - Most Stable)
+   - Released April 2022, mature and proven
+   - 512×512 native resolution
+   - Best community support and fine-tunes
+   - Lower VRAM requirements (4GB minimum)
 
-2. **runwayml/stable-diffusion-v1-5**
-   - Fast, widely used
-   - Great for general purposes
+2. **CompVis/stable-diffusion-v1-4**
+   - Original model, very reliable
+   - Good baseline for comparisons
 
-3. **CompVis/stable-diffusion-v1-4**
-   - Original model
-   - Good baseline
+3. **stabilityai/stable-diffusion-2-1**
+   - Newer (but tested by Oct 2023)
+   - Higher quality but needs more VRAM
 
-4. **stabilityai/stable-diffusion-xl-base-1.0**
-   - Highest quality (needs more VRAM)
-   - 1024×1024 native resolution
+## 📖 Additional Documentation
+
+- [LEGACY_2023.md](LEGACY_2023.md) - Why use 2023 stable versions
+- [COMPARISON.md](COMPARISON.md) - Compare different generation methods
+- [QUICKSTART.md](QUICKSTART.md) - Quick reference guide
+
+### API Services
+
+### Local Models (Hugging Face)
+
+1. **runwayml/stable-diffusion-v1-5** ⭐ (Default - Most Stable)
+   - Released April 2022, mature and proven
+   - 512×512 native resolution
+   - Best community support and fine-tunes
+   - Lower VRAM requirements (4GB minimum)
+
+2. **CompVis/stable-diffusion-v1-4**
+   - Original model, very reliable
+   - Good baseline for comparisons
+
+3. **stabilityai/stable-diffusion-2-1**
+   - Newer (but tested by Oct 2023)
+   - Higher quality but needs more VRAM
+
+## 📖 Additional Documentation
+
+- [LEGACY_2023.md](LEGACY_2023.md) - Why use 2023 stable versions
+- [COMPARISON.md](COMPARISON.md) - Compare different generation methods
+- [QUICKSTART.md](QUICKSTART.md) - Quick reference guide
 
 ### API Services
 

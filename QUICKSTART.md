@@ -1,4 +1,14 @@
-# 🚀 Quick Reference Card
+# 🚀 Quick Reference Card (2023 Stable Version)
+
+> 📍 **Legacy 2023 Branch** - Using Stable Diffusion v1.5 and proven 2023 tech  
+> 🔄 Switch to `master` branch for latest features
+
+## Version Info
+
+- **Default Model**: Stable Diffusion v1.5 (most stable, 4GB VRAM minimum)
+- **Gradio**: 3.50.2 (pre-v4, production-ready)
+- **PyTorch**: 2.0.1 (stable)
+- **Diffusers**: 0.21.4 (October 2023)
 
 ## Common Commands
 

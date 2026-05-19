@@ -15,8 +15,8 @@ import numpy as np
 pipeline = None
 
 
-def load_model(model_id="stabilityai/stable-diffusion-2-1"):
-    """Load the model once at startup"""
+def load_model(model_id="runwayml/stable-diffusion-v1-5"):
+    """Load the model once at startup (2023 stable version)"""
     global pipeline
     
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -94,11 +94,11 @@ def generate_image_ui(
 
 
 def create_ui():
-    """Create the Gradio interface"""
+    """Create the Gradio interface (Gradio 3.x compatible)"""
     
     with gr.Blocks(title="Text-to-Image Generator") as demo:
-        gr.Markdown("# 🎨 Text-to-Image Generator")
-        gr.Markdown("Generate images from text using Stable Diffusion")
+        gr.Markdown("# 🎨 Text-to-Image Generator (2023 Stable Version)")
+        gr.Markdown("Generate images from text using Stable Diffusion v1.5")
         
         with gr.Row():
             with gr.Column(scale=1):

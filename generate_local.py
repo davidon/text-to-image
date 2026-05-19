@@ -11,14 +11,14 @@ import argparse
 from pathlib import Path
 
 
-def setup_pipeline(model_id="stabilityai/stable-diffusion-2-1", device="cuda"):
+def setup_pipeline(model_id="runwayml/stable-diffusion-v1-5", device="cuda"):
     """
     Initialize the Stable Diffusion pipeline
     
-    Popular free models:
-    - stabilityai/stable-diffusion-2-1 (latest, best quality)
-    - runwayml/stable-diffusion-v1-5 (faster, widely used)
-    - CompVis/stable-diffusion-v1-4 (original)
+    Popular free models (2023 stable versions):
+    - runwayml/stable-diffusion-v1-5 (most stable, recommended)
+    - CompVis/stable-diffusion-v1-4 (original, well-tested)
+    - stabilityai/stable-diffusion-2-1 (newer, may need more VRAM)
     """
     print(f"Loading model: {model_id}")
     
@@ -100,7 +100,7 @@ def main():
     parser = argparse.ArgumentParser(description="Generate images from text prompts")
     parser.add_argument("prompt", type=str, help="Text prompt describing the image")
     parser.add_argument("--output", "-o", type=str, default="output.png", help="Output image path")
-    parser.add_argument("--model", "-m", type=str, default="stabilityai/stable-diffusion-2-1", 
+    parser.add_argument("--model", "-m", type=str, default="runwayml/stable-diffusion-v1-5", 
                        help="Model ID from Hugging Face")
     parser.add_argument("--steps", type=int, default=30, help="Number of inference steps")
     parser.add_argument("--guidance", type=float, default=7.5, help="Guidance scale")

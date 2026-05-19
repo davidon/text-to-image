@@ -1,0 +1,16 @@
+# Core dependencies for text-to-image generation
+diffusers>=0.27.0
+transformers>=4.38.0
+accelerate>=0.27.0
+torch>=2.0.0
+pillow>=10.0.0
+gradio>=4.0.0
+
+# Optional but recommended
+xformers>=0.0.23  # For memory-efficient attention
+safetensors>=0.4.0
+
+# Alternative API options
+replicate  # Replicate API client
+openai  # DALL-E API (limited free tier)
+requests  # For REST API calls

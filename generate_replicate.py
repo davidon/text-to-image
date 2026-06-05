@@ -31,17 +31,10 @@ class ReplicateImageGenerator:
         Args:
             api_token: Replicate API token (or use REPLICATE_API_TOKEN env var)
         """
-        self.api_token = api_token or os.environ.get("REPLICATE_API_TOKEN")
-        
-        if not self.api_token:
-            raise ValueError(
-                "Replicate API token required!\n"
-                "Set REPLICATE_API_TOKEN environment variable or pass api_token parameter.\n"
-                "Get your token at: https://replicate.com/account/api-tokens"
-            )
-        
-        # Set token for replicate client
-        os.environ["REPLICATE_API_TOKEN"] = self.api_token
+        self.api_token = api_token or os.environ.get("REPLICATE_API_TOKEN", "")
+        if self.api_token:
+            os.environ["REPLICATE_API_TOKEN"] = self.api_token
+        # Token is validated lazily in generate_image() so --list-models works without a key
         
         print(f"✓ Replicate API initialized")
     
@@ -77,6 +70,13 @@ class ReplicateImageGenerator:
         # Model selection (plugin-2026: FLUX.1 is the 2026 default)
         # FLUX.1-dev: 12B param open-weight model, 4x sharper than SDXL, no negative prompt needed
         # SDXL: kept as fallback for backward compat
+        if not self.api_token:
+            raise ValueError(
+                "Replicate API token required!\n"
+                "Set REPLICATE_API_TOKEN environment variable or pass api_token parameter.\n"
+                "Get your token at: https://replicate.com/account/api-tokens"
+            )
+
         if model in ("flux1", "flux-dev", "flux"):
             model_id = "black-forest-labs/flux-dev"
             input_params = {
@@ -256,9 +256,9 @@ def main():
     parser.add_argument(
         "--model",
         type=str,
-        default="sdxl",
-        choices=["sdxl", "sd15"],
-        help="Model to use: sdxl (default) or sd15"
+        default="flux1",
+        choices=["flux1", "sdxl", "sd15"],
+        help="Model to use: flux1 (default, FLUX.1-dev 2026), sdxl, or sd15"
     )
     
     parser.add_argument(
@@ -275,18 +275,18 @@ def main():
     )
     
     args = parser.parse_args()
-    
-    # Initialize generator
+
+    # --list-models doesn't need a token — handle before initialising API
+    if args.list_models:
+        ReplicateImageGenerator.__new__(ReplicateImageGenerator).list_models()
+        sys.exit(0)
+
+    # Initialize generator (validates token)
     try:
         generator = ReplicateImageGenerator()
     except ValueError as e:
         print(f"❌ {e}")
         sys.exit(1)
-    
-    # List models if requested
-    if args.list_models:
-        generator.list_models()
-        sys.exit(0)
     
     # Check for prompt
     if not args.prompt:

@@ -1,12 +1,16 @@
-# SaaS API-Only Dependencies (No Local GPU Required)
-# Updated to May 2026 versions for modern compatibility
+# plugin-2026 — SaaS API-Only, AutoDevSecOps BaseWorker compatible
+# Tech stack: FLUX.1 via Replicate, DALL-E 3 via OpenAI, SDXL via AWS Bedrock
+# No local GPU required. Plugs into AutoDevSecOps as a BaseWorker plugin.
 
-# Core - Required for image handling
-pillow==11.0.0  # Image processing (2026 stable)
-requests==2.32.3  # HTTP requests (latest stable)
+# Core
+pillow==11.0.0        # Image processing (2026 stable)
+requests==2.32.3      # HTTP requests (latest stable)
+httpx==0.27.0         # Async-capable HTTP (used by worker_adapter)
+fastapi==0.111.0      # Microservice HTTP wrapper (optional, for standalone mode)
+uvicorn==0.30.1       # ASGI server for FastAPI wrapper
 
-# Replicate API (Primary for this branch)
-replicate==0.30.1  # Replicate Python client (May 2026)
+# Replicate API — FLUX.1-dev / SDXL (Primary)
+replicate==0.30.1     # Replicate Python client (May 2026)
 
 # AWS Bedrock (Alternative)
 boto3==1.34.100  # AWS SDK for Python (2026)

@@ -74,29 +74,51 @@ class ReplicateImageGenerator:
         Returns:
             List of PIL Image objects
         """
-        # Select model version
-        if model == "sdxl":
-            model_version = "stability-ai/sdxl:39ed52f2a78e934b3ba6e2a89f5b1c712de7dfea535525255b1aa35c5565e08b"
+        # Model selection (plugin-2026: FLUX.1 is the 2026 default)
+        # FLUX.1-dev: 12B param open-weight model, 4x sharper than SDXL, no negative prompt needed
+        # SDXL: kept as fallback for backward compat
+        if model in ("flux1", "flux-dev", "flux"):
+            model_id = "black-forest-labs/flux-dev"
+            input_params = {
+                "prompt": prompt,
+                "num_outputs": num_outputs,
+                "aspect_ratio": "1:1",
+                "output_format": "png",
+                "guidance": 3.5,           # FLUX.1 native guidance (not CFG scale)
+                "num_inference_steps": num_inference_steps,
+            }
+            if seed is not None:
+                input_params["seed"] = seed
+        elif model == "sdxl":
+            model_id = "stability-ai/sdxl:39ed52f2a78e934b3ba6e2a89f5b1c712de7dfea535525255b1aa35c5565e08b"
+            input_params = {
+                "prompt": prompt,
+                "width": width,
+                "height": height,
+                "num_outputs": num_outputs,
+                "num_inference_steps": num_inference_steps,
+                "guidance_scale": guidance_scale,
+            }
+            if negative_prompt:
+                input_params["negative_prompt"] = negative_prompt
+            if seed is not None:
+                input_params["seed"] = seed
         elif model == "sd15":
-            model_version = "stability-ai/stable-diffusion:db21e45d3f7023abc2a46ee38a23973f6dce16bb082a930b0c49861f96d1e5bf"
+            model_id = "stability-ai/stable-diffusion:db21e45d3f7023abc2a46ee38a23973f6dce16bb082a930b0c49861f96d1e5bf"
+            input_params = {
+                "prompt": prompt,
+                "width": width,
+                "height": height,
+                "num_outputs": num_outputs,
+                "num_inference_steps": num_inference_steps,
+                "guidance_scale": guidance_scale,
+            }
+            if negative_prompt:
+                input_params["negative_prompt"] = negative_prompt
+            if seed is not None:
+                input_params["seed"] = seed
         else:
-            raise ValueError(f"Unknown model: {model}. Use 'sdxl' or 'sd15'")
-        
-        # Build input parameters
-        input_params = {
-            "prompt": prompt,
-            "width": width,
-            "height": height,
-            "num_outputs": num_outputs,
-            "num_inference_steps": num_inference_steps,
-            "guidance_scale": guidance_scale,
-        }
-        
-        if negative_prompt:
-            input_params["negative_prompt"] = negative_prompt
-        
-        if seed is not None:
-            input_params["seed"] = seed
+            raise ValueError(f"Unknown model: {model}. Use 'flux1', 'sdxl', or 'sd15'")
         
         print(f"\n🎨 Generating with Replicate ({model.upper()})...")
         print(f"📝 Prompt: {prompt}")
@@ -108,9 +130,9 @@ class ReplicateImageGenerator:
             print(f"🎲 Seed: {seed}")
         
         try:
-            # Run the model
+            # Run the model (model_id set above per branch)
             output = replicate.run(
-                model_version,
+                model_id,
                 input=input_params
             )
             
@@ -140,6 +162,13 @@ class ReplicateImageGenerator:
     def list_models(self):
         """List available models and their info"""
         models = {
+            "flux1": {
+                "name": "FLUX.1-dev (black-forest-labs)",
+                "description": "2026 state-of-art, 12B params, 4x sharper than SDXL",
+                "best_for": "Best quality, photorealistic, default choice",
+                "resolution": "Any aspect ratio, up to 1440×1440",
+                "notes": "No negative prompt needed; guidance=3.5",
+            },
             "sdxl": {
                 "name": "Stable Diffusion XL",
                 "description": "High-quality 1024×1024 images",
